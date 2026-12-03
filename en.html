@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hub Enertech – Request Form</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon.png?v=2"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+  :root{--navy:#1B2A5E;--red:#D7192A;--ink:#1F2937;--mute:#6B7280;--line:#E5E7EB;--soft:#F5F7FB}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--soft);font-family:Arial,Helvetica,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+  .wrap{max-width:620px;margin:0 auto;padding:28px 16px 40px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 6px 24px rgba(27,42,94,.07)}
+  .bar{height:5px;background:var(--red)}
+  .head{padding:22px 28px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .head img{height:36px;width:auto;display:block}
+  .tag{font-size:12px;font-weight:bold;color:var(--red);background:#FFF1F2;border-radius:999px;padding:6px 12px;white-space:nowrap}
+  .body{padding:26px 28px 28px}
+  h1{font-size:22px;line-height:30px;margin:0 0 6px;color:var(--navy)}
+  .lead{margin:0 0 22px;font-size:15px;line-height:23px;color:var(--mute)}
+  .sec{margin:0 0 22px}
+  .lbl{display:block;font-size:13px;font-weight:bold;color:var(--navy);margin:0 0 8px;letter-spacing:.2px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  input[type=text],input[type=email],input[type=tel],textarea,select{width:100%;font:inherit;font-size:15px;color:var(--ink);padding:12px 14px;border:1px solid #D1D5DB;border-radius:9px;background:#fff;outline:none;transition:border-color .15s,box-shadow .15s}
+  input:focus,textarea:focus,select:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(27,42,94,.12)}
+  textarea{min-height:92px;resize:vertical}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip input,.opt input{position:absolute;opacity:0;pointer-events:none}
+  .chip span{display:inline-block;padding:9px 14px;border:1px solid #D1D5DB;border-radius:999px;font-size:14px;cursor:pointer;background:#fff;transition:all .15s}
+  .chip input:checked+span{background:var(--navy);border-color:var(--navy);color:#fff}
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .opt span{display:flex;gap:12px;align-items:center;padding:14px 16px;border:1.5px solid #D1D5DB;border-radius:12px;cursor:pointer;background:#fff;transition:all .15s}
+  .opt b{display:block;font-size:15px;color:var(--ink)}
+  .opt small{display:block;font-size:12px;color:var(--mute);margin-top:2px}
+  .ic{flex:0 0 38px;height:38px;border-radius:10px;background:var(--soft);display:flex;align-items:center;justify-content:center}
+  .ic svg{width:20px;height:20px;stroke:var(--navy)}
+  .opt input:checked+span{border-color:var(--navy);background:#F3F5FB;box-shadow:0 0 0 3px rgba(27,42,94,.10)}
+  .opt input:checked+span .ic{background:var(--navy)}
+  .opt input:checked+span .ic svg{stroke:#fff}
+  .reveal{display:none;margin-top:12px;padding:16px;border-radius:12px;background:#FAFBFD;border:1px dashed #CBD5E1}
+  .reveal.on{display:block}
+  .prods{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .prod{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer;font-size:14px}
+  .prod input{accent-color:var(--navy);width:16px;height:16px;margin:0}
+  .prod small{display:block;color:var(--mute);font-size:11px}
+  .kvkk{display:flex;gap:10px;align-items:flex-start;font-size:12px;line-height:18px;color:var(--mute)}
+  .kvkk input{accent-color:var(--navy);margin-top:2px;width:16px;height:16px;flex:0 0 16px}
+  .btn{width:100%;border:0;border-radius:10px;background:var(--navy);color:#fff;font:inherit;font-size:16px;font-weight:bold;padding:15px;cursor:pointer;transition:background .15s}
+  .btn:hover{background:#14204a}
+  .btn[disabled]{opacity:.6;cursor:default}
+  .err{display:none;margin:0 0 14px;padding:10px 14px;border-radius:9px;background:#FEF2F2;color:#B91C1C;font-size:14px}
+  .done{display:none;text-align:center;padding:36px 28px 40px}
+  .done .ok{width:64px;height:64px;border-radius:50%;background:#ECFDF5;margin:0 auto 16px;display:flex;align-items:center;justify-content:center}
+  .foot{text-align:center;font-size:12px;color:var(--mute);margin-top:16px}
+  .opt-l{font-weight:normal;color:var(--mute)}
+  @media (max-width:520px){.row,.opts,.prods{grid-template-columns:1fr}.head,.body{padding-left:20px;padding-right:20px}h1{font-size:20px}.tag{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="card">
+  <div class="bar"></div>
+  <div class="head"><img src="data:image/png;base64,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" alt="Hub Enertech"><span class="tag">Year-End Offer · Dec 1–31</span></div>
+
+  <form id="f" class="body" novalidate>
+   <h1 id="baslik">Tell us what you need</h1>
+   <p class="lead"><span id="hitap"></span><span id="bk">J</span>ust fill in a few details. Our team will get back to you within one business day.</p>
+   <input type="hidden" name="token" value="">
+   <input type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+
+   <div class="sec">
+    <span class="lbl">Your request</span>
+    <div class="chips" id="chips"></div>
+   </div>
+
+   <div class="sec row">
+    <div><label class="lbl" for="ad">Full name</label><input type="text" id="ad" name="ad" value="" autocomplete="name"></div>
+    <div><label class="lbl" for="firma">Company</label><input type="text" id="firma" name="firma" value="" autocomplete="organization"></div>
+   </div>
+
+   <div class="sec">
+    <span class="lbl">How should we contact you?</span>
+    <div class="opts">
+     <label class="opt"><input type="radio" name="tercih" value="telefon" checked>
+      <span><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></i>
+      <span style="all:unset"><b>Call me</b><small>At a time that suits you</small></span></span></label>
+     <label class="opt"><input type="radio" name="tercih" value="eposta">
+      <span><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></i>
+      <span style="all:unset"><b>Email me</b><small>We will send the details by email</small></span></span></label>
+    </div>
+
+    <div id="telAlan" class="reveal on">
+     <div class="row">
+      <div><label class="lbl" for="telefon">Your phone number</label><input type="tel" id="telefon" name="telefon" placeholder="+995 5xx xx xx xx" autocomplete="tel"></div>
+      <div><label class="lbl" for="zaman">Preferred time (GMT+3)</label>
+       <select id="zaman" name="zaman"><option>Any time</option><option>Morning (09:00–12:00)</option><option>Midday (12:00–14:00)</option><option>Afternoon (14:00–18:00)</option></select></div>
+     </div>
+    </div>
+    <div id="mailAlan" class="reveal">
+     <label class="lbl" for="eposta">Your email address</label>
+     <input type="email" id="eposta" name="eposta" value="" autocomplete="email">
+    </div>
+   </div>
+
+   <div class="sec">
+    <span class="lbl">Products you are interested in <span class="opt-l">(optional)</span></span>
+    <div class="prods">
+     <label class="prod"><input type="checkbox" name="urunler" value="EasyMarkets"><span>EasyMarkets<small>Price and market forecasts</small></span></label>
+     <label class="prod"><input type="checkbox" name="urunler" value="EasyForecasts"><span>EasyForecasts<small>Renewable generation and demand</small></span></label>
+     <label class="prod"><input type="checkbox" name="urunler" value="EasyData"><span>EasyData<small>Data analytics and AI assistant</small></span></label>
+     <label class="prod"><input type="checkbox" name="urunler" value="EasyOpt"><span>EasyOpt<small>Portfolio optimization</small></span></label>
+    </div>
+   </div>
+
+   <div class="sec">
+    <label class="lbl" for="not">Anything else? <span class="opt-l">(optional)</span></label>
+    <textarea id="not" name="not" placeholder="For example, the data you need, number of users or your questions"></textarea>
+   </div>
+
+   <div class="sec"><label class="kvkk"><input type="checkbox" name="kvkk" value="1">
+    <span>I agree that Hub Enertech may process the contact details I share in order to respond to my request.</span></label></div>
+
+   <div class="err" id="err"></div>
+   <button class="btn" id="btn" type="submit">Send my request</button>
+  </form>
+
+  <div class="done" id="done">
+   <div class="ok"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+   <h1>Thank you, we have received your request</h1>
+   <p class="lead" id="doneTxt" style="margin:0">Our team will get back to you within one business day.</p>
+  </div>
+ </div>
+ <p class="foot">Hub Enertech Teknoloji A.Ş. · hubenertech.com</p>
+</div>
+
+<script>
+ var API = 'https://script.google.com/macros/s/AKfycbx24jFMqupINb-N2rXhXzhPDj8YcGVVmidfnswA1nWeTbeiMDgN4-jfOGytlNZzC-0RuA/exec';
+ var TALEPLER = { teklif:'I would like a quote', demo:'Reactivate my demo access', abonelik:'I would like to subscribe again', erisim:'Extend my access', gorusme:'I would like a meeting' };
+ var f = document.getElementById('f');
+ var token = (new URLSearchParams(location.search).get('t') || '').replace(/[^a-z0-9]/gi,'').slice(0,40);
+ f.token.value = token;
+ function chips(sec){
+   document.getElementById('chips').innerHTML = Object.keys(TALEPLER).map(function(k){
+     return '<label class="chip"><input type="radio" name="talep" value="'+k+'"'+(k===sec?' checked':'')+'><span>'+TALEPLER[k]+'</span></label>';
+   }).join('');
+ }
+ chips('gorusme');
+ if (token) {
+   fetch(API + '?api=alici&t=' + encodeURIComponent(token)).then(function(r){ return r.json(); }).then(function(a){
+     if (!a || !a.ok) return;
+     if (!f.ad.value) f.ad.value = a.ad || '';
+     if (!f.firma.value) f.firma.value = a.firma || '';
+     if (!f.eposta.value) f.eposta.value = a.eposta || '';
+     if (a.ad) { document.getElementById('hitap').textContent = 'Dear ' + a.ad + ', '; document.getElementById('bk').textContent = 'j'; }
+     chips(TALEPLER[a.talep] ? a.talep : 'gorusme');
+   }).catch(function(){});
+ }
+ function sync(){
+   var tel = f.tercih.value === 'telefon';
+   document.getElementById('telAlan').classList.toggle('on', tel);
+   document.getElementById('mailAlan').classList.toggle('on', !tel);
+ }
+ Array.prototype.forEach.call(f.tercih, function(r){ r.addEventListener('change', sync); });
+ function hata(m){ var e=document.getElementById('err'); e.textContent=m; e.style.display=m?'block':'none'; }
+ f.addEventListener('submit', function(ev){
+   ev.preventDefault(); hata('');
+   var d = {
+     token: f.token.value, web: f.web.value, talep: (f.talep && f.talep.value) || 'gorusme', ad: f.ad.value.trim(), firma: f.firma.value.trim(),
+     tercih: f.tercih.value, telefon: f.telefon.value.trim(), zaman: f.tercih.value==='telefon' ? f.zaman.value : '',
+     eposta: f.eposta.value.trim(), not: f.not.value.trim(), kvkk: f.kvkk.checked,
+     urunler: Array.prototype.filter.call(f.urunler, function(c){return c.checked}).map(function(c){return c.value})
+   };
+   if (!d.ad) return hata('Please enter your full name.');
+   if (d.tercih==='telefon' && d.telefon.replace(/\D/g,'').length < 10) return hata('Please enter a valid phone number.');
+   if (d.tercih==='eposta' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.eposta)) return hata('Please enter a valid email address.');
+   if (!d.kvkk) return hata('Please tick the consent box to continue.');
+   var b = document.getElementById('btn'); b.disabled = true; b.textContent = 'Sending…';
+   fetch(API, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(d) })
+     .then(function(r){ return r.json(); })
+     .then(function(res){
+       if (!res || !res.ok) throw new Error((res && res.hata) || 'Something went wrong, please try again.');
+       f.style.display='none'; document.getElementById('done').style.display='block';
+       document.getElementById('doneTxt').textContent = d.tercih==='telefon'
+         ? 'We will call you at ' + d.telefon + (d.zaman && d.zaman!=='Any time' ? ' in the ' + d.zaman.split(' (')[0].toLowerCase() : '') + '.'
+         : 'We will send the details to ' + d.eposta + '.';
+     })
+     .catch(function(e){ b.disabled=false; b.textContent='Send my request'; hata(e.message || 'Something went wrong, please try again.'); });
+ });
+</script>
+</body>
+</html>
